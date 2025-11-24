@@ -27,7 +27,7 @@ class Service implements \Wappointment\Services\ServiceInterface
     {
         $service = static::get('service');
         // to test the existing service
-        $serviceData['options'] = \array_merge($service['options'], $serviceData['options']);
+        $serviceData['options'] = array_merge($service['options'], $serviceData['options']);
         $serviceData = apply_filters('wappointment_service_before_saved', $serviceData, $service);
         //  return $serviceData;
         $resultSave = (bool) \Wappointment\Services\Settings::save('service', $serviceData);
@@ -40,8 +40,8 @@ class Service implements \Wappointment\Services\ServiceInterface
     public static function patch($service_id, $data)
     {
         $serviceDB = static::get('service');
-        $data['options'] = \array_merge($serviceDB['options'], $data['options']);
-        $serviceDB = \array_merge($serviceDB, $data);
+        $data['options'] = array_merge($serviceDB['options'], $data['options']);
+        $serviceDB = array_merge($serviceDB, $data);
         \Wappointment\Services\Settings::save('service', $serviceDB);
     }
     public static function get($service_id = \false)
@@ -58,7 +58,7 @@ class Service implements \Wappointment\Services\ServiceInterface
     }
     public static function hasZoom($service)
     {
-        return \in_array('zoom', $service['type']);
+        return in_array('zoom', $service['type']);
     }
     private static function createdService($types)
     {

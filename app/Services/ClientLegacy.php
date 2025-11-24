@@ -8,7 +8,7 @@ class ClientLegacy
 {
     public static function book(LegacyBooking $booking)
     {
-        if (\is_array($booking->get('email'))) {
+        if (is_array($booking->get('email'))) {
             throw new \WappointmentException("Malformed parameter", 1);
         }
         //create or load client account

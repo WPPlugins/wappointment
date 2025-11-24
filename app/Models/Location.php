@@ -19,6 +19,6 @@ class Location extends Model
     protected $hidden = ['pivot'];
     public function services()
     {
-        return $this->belongsToMany('Wappointment\\Models\\Service', 'wappo_service_location');
+        return $this->belongsToMany('Wappointment\Models\Service', 'wappo_service_location');
     }
 }

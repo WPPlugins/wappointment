@@ -20,7 +20,7 @@ trait ManipulateDuration
     protected function formatDuration($durationInMin)
     {
         /* translators: %s - minutes */
-        return \sprintf(__('%s min', 'wappointment'), $durationInMin);
+        return sprintf(__('%s min', 'wappointment'), $durationInMin);
     }
     public function getDuration()
     {
@@ -48,6 +48,6 @@ trait ManipulateDuration
     }
     public function isOver()
     {
-        return $this->end_at->getTimestamp() - \time() < 0;
+        return $this->end_at->getTimestamp() - time() < 0;
     }
 }

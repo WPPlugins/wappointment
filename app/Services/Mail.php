@@ -82,10 +82,10 @@ class Mail
     }
     public function mergeAddresses($addresses, $email, $name = '')
     {
-        if (!\is_array($email)) {
+        if (!is_array($email)) {
             $email = [$email => $name];
         }
-        return \array_merge($addresses, $email);
+        return array_merge($addresses, $email);
     }
     public function body($body)
     {

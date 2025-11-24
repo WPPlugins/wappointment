@@ -54,8 +54,8 @@ class Appointment extends \Wappointment\Models\TicketAbstract
     public function getClientMethodOrEmpty($key)
     {
         $cmodel = $this->getClientModel();
-        if ($cmodel && !\is_null($cmodel) && \in_array($key, ['getPhone', 'getSkype', 'getNameForDotcom', 'getEmailForDotcom'])) {
-            return \call_user_func([$cmodel, $key]);
+        if ($cmodel && !is_null($cmodel) && in_array($key, ['getPhone', 'getSkype', 'getNameForDotcom', 'getEmailForDotcom'])) {
+            return call_user_func([$cmodel, $key]);
         }
         return '';
     }
@@ -77,7 +77,7 @@ class Appointment extends \Wappointment\Models\TicketAbstract
     }
     public function getIdentifier()
     {
-        return \preg_replace('/[^\\da-z]/i', '', \md5(get_site_url()) . '-' . $this->start_at->timestamp . \strtolower($this->getStaffName() . '-' . $this->getTitle()));
+        return preg_replace('/[^\da-z]/i', '', md5(get_site_url()) . '-' . $this->start_at->timestamp . strtolower($this->getStaffName() . '-' . $this->getTitle()));
     }
     public function tryDestroy($force = \false)
     {
