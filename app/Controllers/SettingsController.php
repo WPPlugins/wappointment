@@ -39,12 +39,15 @@ class SettingsController extends \Wappointment\Controllers\RestController
             Settings::save('mail_config', $request->input('data'));
             Settings::save('mail_status', \true);
             return ['message' => __('Configuration completed!', 'wappointment') . ' ' . __('Check your inbox for the test email just sent to your address.', 'wappointment')];
-        } else if (\Wappointment\ClassConnect\Str::contains($resultEmail['error'], ['username', 'password', 'login', 'user', 'credentials'])) {
-            $this->setError(__('Error with your credentials', 'wappointment'));
-            $this->setError($resultEmail['error'], 'debug');
         } else {
-            $this->setError(__('Couldn\'t send test email.', 'wappointment'));
-            $this->setError($resultEmail['error'], 'debug');
+            $error = $resultEmail['error'] ?? $error['host']['is_smtp'] ?? '';
+            if (\Wappointment\ClassConnect\Str::contains($error, ['username', 'password', 'login', 'user', 'credentials'])) {
+                $this->setError(__('Error with your credentials', 'wappointment'));
+                $this->setError($error, 'debug');
+            } else {
+                $this->setError(__('Couldn\'t send test email.', 'wappointment'));
+                $this->setError($error, 'debug');
+            }
         }
     }
 }

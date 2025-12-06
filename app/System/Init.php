@@ -19,6 +19,7 @@ class Init
         } else {
             Database::capsule();
         }
+        $this->registerLaravelMacros();
         if ($this->is_installed) {
             \Wappointment\System\Listeners::init();
             add_action('init', [$this, 'baseInit']);
@@ -30,6 +31,14 @@ class Init
         }
         if (is_admin()) {
             new \Wappointment\System\InitBackend($this->is_installed);
+        }
+    }
+    private function registerLaravelMacros()
+    {
+        if (!\WappoVendor\Illuminate\Support\Arr::hasMacro('query')) {
+            \WappoVendor\Illuminate\Support\Arr::macro('query', function ($array) {
+                return http_build_query($array);
+            });
         }
     }
     public function initNotInstalled()

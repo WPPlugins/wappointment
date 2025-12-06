@@ -51,7 +51,7 @@ class Mail
     }
     public function convertToText($htmlBody)
     {
-        return \WappoVendor\Html2Text\Html2Text::convert($htmlBody);
+        return @\WappoVendor\Html2Text\Html2Text::convert($htmlBody);
     }
     public function getFrom()
     {
