@@ -144,7 +144,7 @@ class Settings
     public static function staffDefaults()
     {
         $timezone = WPHelpers::getWPOption('timezone_string');
-        return ['regav' => static::get('regavDefault'), 'availaible_booking_days' => 60, 'calurl' => '', 'timezone' => $timezone, 'avatarId' => \false, 'viewed_updates' => \false, 'email_logo' => \false, 'per_page' => 10, 'display_name' => '', 'dotcom' => \false];
+        return ['regav' => static::get('regavDefault'), 'availaible_booking_days' => 60, 'calurl' => '', 'timezone' => empty($timezone) ? 'UTC' : $timezone, 'avatarId' => \false, 'viewed_updates' => \false, 'email_logo' => \false, 'per_page' => 10, 'display_name' => '', 'dotcom' => \false];
     }
     public static function defaultGet($key)
     {
@@ -169,7 +169,7 @@ class Settings
     protected static function prepareSave($setting_key, $value)
     {
         if (!static::$valid || static::valid($setting_key, $value)) {
-            $updatedValues = static::getValues();
+            $updatedValues = static::getValues() ?? [];
             if ($setting_key == 'service') {
                 unset($value['id']);
             }

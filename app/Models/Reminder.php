@@ -121,8 +121,6 @@ class Reminder extends Model
                     $newBodyEmailContent[] = $rowContent;
                 } else if ($appointment->isPhone() && $rowContent['type'] == 'cblockphone') {
                     $newBodyEmailContent[] = $rowContent;
-                } elseif ($appointment->isSkype() && $rowContent['type'] == 'cblockskype') {
-                    $newBodyEmailContent[] = $rowContent;
                 } elseif ($appointment->isZoom() && $rowContent['type'] == 'cblockzoom') {
                     $newBodyEmailContent[] = $rowContent;
                 }

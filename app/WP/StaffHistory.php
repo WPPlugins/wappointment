@@ -63,9 +63,6 @@ class StaffHistory extends \Wappointment\WP\AppointmentHistory
         if (!empty($client->getPhone())) {
             $data['phone'] = ['label' => esc_html__('Phone', 'wappointment'), 'value' => $client->getPhone()];
         }
-        if (!empty($client->getSkype())) {
-            $data['skype'] = ['label' => 'Skype', 'value' => $client->getSkype()];
-        }
         $cfs = Central::get('CustomFields')::get();
         foreach ($cfs as $cf) {
             if (empty($cf['core'])) {

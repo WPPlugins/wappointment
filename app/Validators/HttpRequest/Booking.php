@@ -19,7 +19,7 @@ class Booking extends \Wappointment\Validators\HttpRequest\LegacyBooking
     public static $startKey = 'time';
     protected function validationMessages()
     {
-        return ['is_phone' => __('Your phone number is not valid', 'wappointment'), 'email' => __('Your email is not valid', 'wappointment'), 'skype:regex' => __('Your skype username is not valid', 'wappointment'), static::$startKey => __('The selected time is not valid', 'wappointment')];
+        return ['is_phone' => __('Your phone number is not valid', 'wappointment'), 'email' => __('Your email is not valid', 'wappointment'), static::$startKey => __('The selected time is not valid', 'wappointment')];
     }
     public function getUserEmail()
     {
@@ -121,9 +121,6 @@ class Booking extends \Wappointment\Validators\HttpRequest\LegacyBooking
                 }
                 if ($this->location->type == 2) {
                     $this->location->options['fields'][] = 'phone';
-                }
-                if ($this->location->type == 3) {
-                    $this->location->options['fields'][] = 'skype';
                 }
             }
         }
