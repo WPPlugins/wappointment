@@ -4,7 +4,7 @@ Tags: appointment scheduling, appointment booking, booking calendar, booking for
 Requires at least: 4.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.7.5
+Stable tag: 2.7.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,9 @@ Every 5 minutes we download your calendar and check for changes, we don't do it 
 
 You can set buffer time for that particular case, you can define it in the *Wappointment > Settings > Advanced*. When someone books you, you will become unavailable during the time of the appointment + buffer time
 
+= Where do I report security bugs found in this plugin? =
+Please report security bugs found in the source code of the Wappointment plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/505597e1-9db4-4cfa-891f-d57995d803a1). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin. 
+
 == Installation ==
 
 = Minimum Requirements =
@@ -147,6 +150,11 @@ It requires work on your end but keeps your site safe and optimized.
 6. Service Setup. Describe the appointment and how you provide it: By Phone, By Skype or At a location.
 
 == Changelog ==
+
+= 2.7.6 - 2026-03-22 =
+* fixed phone validation script with new prefix not working
+* fixed bug with conditional slots and group event
+* fixed timezone and conditional slots issue
 
 = 2.7.5 - 2026-01-18 =
 * fix timezone issue (thanks to [lukesUbuntu](https://github.com/lukesUbuntu/wappointment/commits?author=lukesUbuntu))
